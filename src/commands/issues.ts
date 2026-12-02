@@ -191,6 +191,10 @@ const update = Command.make(
       "state",
       "Workflow state name (e.g. 'In Progress') or id. Names resolve against the issue's own team — see `linear states`.",
     ),
+    team: textOpt(
+      "team",
+      "Move the issue to this team (key, name or id). Its state carries over by name unless --state is given.",
+    ),
     dueDate: textOpt(
       "due-date",
       "Due date as YYYY-MM-DD. Set it whenever the ask names a deadline — an undated urgent ticket is indistinguishable from an undated one that isn't.",
@@ -209,6 +213,7 @@ const update = Command.make(
     priority,
     estimate,
     state,
+    team,
     dueDate,
     assignee,
     project,
@@ -223,6 +228,7 @@ const update = Command.make(
         priority: orUndef(priority),
         estimate: orUndef(estimate),
         state: orUndef(state),
+        team: orUndef(team),
         dueDate: orUndef(dueDate),
         assignee: orUndef(assignee),
         project: orUndef(project),
