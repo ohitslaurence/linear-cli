@@ -236,7 +236,7 @@ linear attach-slack <issue-id> <slack-url> [--no-sync] [--dry-run]
 `update --team` **moves** issues to another team. Each issue gets a new
 identifier in that team (Linear redirects the old one), and keeps its state by
 name unless you also pass `--state`. If the new team has no state with that
-name, the move fails with the valid names before anything is written.
+name, that issue fails with the valid names before it is written (use `--dry-run` to check a batch first).
 
 **Names, not UUIDs.** `--state` takes a workflow state name (`"In Progress"`),
 resolved against the issue's own team; `--assignee` takes `me`, an email, or a
