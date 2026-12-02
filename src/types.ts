@@ -198,6 +198,8 @@ export interface UpdateIssueInput {
   priority?: number;
   estimate?: number;
   stateId?: string;
+  /** Moves the issue to this team. */
+  teamId?: string;
   assigneeId?: string;
   projectId?: string;
   labelIds?: string[];
@@ -528,6 +530,8 @@ export interface UpdateIssueRequest {
   estimate?: number;
   /** Workflow state *name* (`In Progress`) or its id. */
   state?: string;
+  /** Team key, name or id to move the issue to. */
+  team?: string;
   dueDate?: string;
   /** `me`, an email, a display name, or a user id. */
   assignee?: string;

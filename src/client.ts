@@ -935,6 +935,7 @@ export class Linear extends Effect.Service<Linear>()("Linear", {
           priority: input.priority,
           estimate: input.estimate,
           stateId: input.stateId,
+          teamId: input.teamId,
           assigneeId: input.assigneeId,
           projectId: input.projectId,
           labelIds: input.labelIds,
@@ -960,11 +961,18 @@ export class Linear extends Effect.Service<Linear>()("Linear", {
       request: UpdateIssueRequest,
     ): Effect.Effect<UpdateIssueInput, ServiceError> =>
       Effect.gen(function* () {
-        const needsTeam =
-          request.state !== undefined && !UUID.test(request.state.trim());
-        const teamKey = needsTeam
-          ? (yield* getIssue(identifier)).teamKey
+        const moving = request.team !== undefined;
+        const needsIssue =
+          moving ||
+          (request.state !== undefined && !UUID.test(request.state.trim()));
+        const issue = needsIssue ? yield* getIssue(identifier) : undefined;
+        const target = request.team !== undefined
+          ? yield* resolveTeam(request.team)
           : undefined;
+        const teamKey = target?.key ?? issue?.teamKey;
+        // States belong to one team, so a move keeps the issue's state by
+        // name in the new team unless --state says otherwise.
+        const state = request.state ?? (moving ? issue?.state : undefined);
         return {
           title: request.title,
           description: request.description,
@@ -974,9 +982,8 @@ export class Linear extends Effect.Service<Linear>()("Linear", {
           projectId: request.project,
           cycleId: request.cycle,
           projectMilestoneId: request.milestone,
-          stateId: request.state
-            ? yield* resolveStateId(request.state, teamKey)
-            : undefined,
+          stateId: state ? yield* resolveStateId(state, teamKey) : undefined,
+          teamId: target?.id,
           assigneeId: request.assignee
             ? yield* resolveUserId(request.assignee)
             : undefined,

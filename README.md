@@ -220,7 +220,7 @@ linear create --title "..." --team SPR [--description "..."] [--priority 0-4] \
               [--parent <id|SPR-1>] [--dry-run]
 linear update <id[,id...]> [--title "..."] [--description "..."] [--state "In Progress"] \
               [--priority 0-4] [--estimate N] [--assignee me] [--due-date YYYY-MM-DD] \
-              [--project <id>] [--cycle <id>] [--milestone <id>] [--dry-run]
+              [--project <id>] [--cycle <id>] [--milestone <id>] [--team SPR] [--dry-run]
 linear search <query> [--limit 50]
 linear comment <issue-id> <body...> [--dry-run]
 linear label   <id[,id...]> <label[,label...]>  [--dry-run]
@@ -232,6 +232,11 @@ linear attach-slack <issue-id> <slack-url> [--no-sync] [--dry-run]
 ```
 
 `--parent` creates a **sub-issue** (accepts a UUID or an identifier like `SPR-1`).
+
+`update --team` **moves** issues to another team. Each issue gets a new
+identifier in that team (Linear redirects the old one), and keeps its state by
+name unless you also pass `--state`. If the new team has no state with that
+name, that issue fails with the valid names before it is written (use `--dry-run` to check a batch first).
 
 **Names, not UUIDs.** `--state` takes a workflow state name (`"In Progress"`),
 resolved against the issue's own team; `--assignee` takes `me`, an email, or a
